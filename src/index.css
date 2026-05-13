@@ -1,0 +1,59 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+  }
+
+  body {
+    @apply font-sans antialiased text-slate-800 dark:text-slate-100;
+  }
+
+  a {
+    @apply text-brand-600 hover:text-brand-700 dark:text-brand-300 dark:hover:text-brand-200;
+  }
+}
+
+@layer components {
+  .card {
+    @apply bg-white dark:bg-surface-dark-muted rounded-xl shadow-soft border border-slate-200/60 dark:border-slate-700/60;
+  }
+
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg px-4 py-2 text-sm font-medium transition-colors focus:outline-none focus:ring-2 focus:ring-brand-500 focus:ring-offset-2 focus:ring-offset-white dark:focus:ring-offset-surface-dark;
+  }
+
+  .btn-primary {
+    @apply btn bg-brand-600 text-white hover:bg-brand-700;
+  }
+
+  .btn-secondary {
+    @apply btn bg-slate-100 text-slate-800 hover:bg-slate-200 dark:bg-surface-dark-muted dark:text-slate-100 dark:hover:bg-slate-700;
+  }
+
+  .nav-link {
+    @apply flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium text-slate-600 hover:bg-slate-100 hover:text-slate-900 dark:text-slate-300 dark:hover:bg-surface-dark-muted dark:hover:text-white;
+  }
+
+  .nav-link-active {
+    @apply bg-brand-50 text-brand-700 dark:bg-brand-900/40 dark:text-brand-200;
+  }
+}
+
+/* Agentforce host container — let the SDK iframe fill it without scrollbars */
+#agentforce-inline-host,
+#agentforce-floating-host {
+  isolation: isolate;
+}
+
+#agentforce-inline-host iframe,
+#agentforce-floating-host iframe {
+  border: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}

@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Enterprise portal with embedded Salesforce Agentforce Employee Agent" />
+    <meta name="theme-color" content="#1d4ed8" />
+    <title>Employee Portal — Agentforce</title>
+  </head>
+  <body class="bg-surface-muted dark:bg-surface-dark">
+    <div id="root"></div>
+    <!--
+      The Agentforce client (ACC SDK) is injected dynamically at runtime by
+      src/services/accSdkLoader.ts using the URL configured in VITE_ACC_SDK_URL.
+      This keeps the script URL out of the HTML so it can vary per environment
+      (sandbox, prod, scratch org) without rebuilding.
+    -->
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

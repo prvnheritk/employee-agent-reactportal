@@ -1,0 +1,55 @@
+{
+  "name": "reactapp-agentforce-portal",
+  "description": "Generic React + TypeScript portal that embeds a Salesforce Agentforce Employee Agent via the ACC SDK.",
+  "repository": "https://github.com/your-org/your-repo",
+  "keywords": ["react", "vite", "typescript", "tailwind", "salesforce", "agentforce", "acc-sdk"],
+  "stack": "heroku-22",
+  "buildpacks": [
+    { "url": "heroku/nodejs" }
+  ],
+  "env": {
+    "NODE_ENV": {
+      "description": "Node environment",
+      "value": "production"
+    },
+    "VITE_SF_ORG_URL": {
+      "description": "Your Salesforce My Domain URL (e.g. https://acme.my.salesforce.com)",
+      "required": true
+    },
+    "VITE_AGENT_ID": {
+      "description": "18-char Agent ID from Setup → Agentforce → Agents (starts with 0Xx).",
+      "required": true
+    },
+    "VITE_DEPLOYMENT_NAME": {
+      "description": "Embedded Service deployment developer name.",
+      "required": true
+    },
+    "VITE_ACC_SDK_URL": {
+      "description": "URL of the ACC SDK script hosted by your Salesforce org.",
+      "required": true
+    },
+    "VITE_CHAT_MODE": {
+      "description": "Default chat mode: 'inline' or 'floating'.",
+      "value": "floating"
+    },
+    "VITE_APP_NAME": {
+      "description": "Branded portal name shown in the header.",
+      "value": "Employee Portal"
+    },
+    "VITE_APP_TAGLINE": {
+      "description": "Subtitle shown next to the portal name.",
+      "value": "Powered by Agentforce"
+    },
+    "VITE_DEFAULT_THEME": {
+      "description": "Initial theme: 'light', 'dark', or 'system'.",
+      "value": "light"
+    },
+    "VITE_AUTH_TOKEN_ENDPOINT": {
+      "description": "Optional URL that returns a short-lived auth token. Leave empty for guest mode.",
+      "required": false
+    }
+  },
+  "formation": {
+    "web": { "quantity": 1, "size": "basic" }
+  }
+}
